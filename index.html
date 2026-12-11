@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#203b2b">
+<title>Blossom Life | 픽셀 힐링 서버</title>
+<style>
+:root{--bg:#14251c;--panel:#203b2b;--panel2:#294a35;--line:#557d57;--cream:#fff2cf;--muted:#c4d6bc;--mint:#a8e6a1;--gold:#ffd777;--pink:#f5b9d0;--shadow:#0b1710}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--cream);font-family:ui-monospace,"Courier New",monospace;line-height:1.6}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.11;background-image:linear-gradient(90deg,transparent 95%,#9ac28d 95%),linear-gradient(transparent 95%,#9ac28d 95%);background-size:22px 22px;z-index:-1}
+a{color:var(--mint)}button,input,select,textarea{font:inherit}.wrap{width:min(100% - 26px,1000px);margin:auto}
+header{background:#102018;border-bottom:3px solid var(--line);position:sticky;top:0;z-index:5}.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;flex-wrap:wrap}.brand{font-weight:900;color:var(--cream);text-decoration:none}.brand span{color:var(--mint)}nav{display:flex;gap:12px;flex-wrap:wrap;font-size:.8rem}nav a{text-decoration:none;color:var(--muted)}
+.hero{padding:28px 0}.heroBox{padding:22px;border:4px solid var(--line);background:linear-gradient(145deg,#294a35,#172e21);box-shadow:6px 6px 0 var(--shadow)}.tag{display:inline-block;background:var(--gold);color:#24301d;padding:3px 8px;font-size:.75rem;font-weight:bold;border:2px solid #fff0ad}
+h1{font-size:clamp(2rem,8vw,3.7rem);line-height:1.05;margin:14px 0;text-shadow:4px 4px #17271c}h1 em{font-style:normal;color:var(--mint)}.lead{color:var(--muted);max-width:650px}
+.btn{border:3px solid #102018;box-shadow:3px 3px 0 #102018;background:var(--mint);color:#193021;font-weight:bold;padding:9px 12px;cursor:pointer;text-decoration:none;display:inline-block}.btn.gold{background:var(--gold)}.btn.ghost{background:var(--panel2);color:var(--cream);border-color:var(--line);box-shadow:none}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+section{padding:18px 0}.title{margin:0 0 5px;font-size:1.3rem}.sub{color:var(--muted);font-size:.85rem;margin:0 0 13px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{background:var(--panel);border:3px solid var(--line);padding:13px;box-shadow:3px 3px 0 var(--shadow)}.card h3{margin:3px 0;color:var(--mint);font-size:1rem}.card p{margin:3px 0;color:var(--muted);font-size:.82rem}.emoji{font-size:1.7rem}
+.panel{border:3px solid var(--line);background:var(--panel);padding:14px}.input,select,textarea{width:100%;padding:10px;background:#102018;color:var(--cream);border:2px solid var(--line);border-radius:0}.formgrid{display:grid;grid-template-columns:1fr;gap:9px}.itemGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.item{border:2px solid var(--line);background:var(--panel2);padding:11px}.item h3{margin:4px 0;font-size:.95rem}.item p{font-size:.8rem;color:var(--muted);margin:3px 0}.rarity{font-size:.7rem;color:var(--gold);font-weight:bold}.status{font-size:.8rem;color:var(--muted)}.notice{border:3px dashed var(--gold);background:#2c3825;padding:14px}.suggestion{border-bottom:1px dashed var(--line);padding:10px 0}.suggestion:last-child{border:0}.pill{display:inline-block;border:1px solid var(--line);padding:2px 7px;color:var(--gold);font-size:.7rem}
+.hide{display:none!important}footer{border-top:3px solid var(--line);padding:22px 0;margin-top:20px;color:var(--muted);font-size:.75rem}.small{font-size:.74rem;color:var(--muted)}.adminBox{border:3px dashed var(--pink);padding:13px;background:#2c2530}
+@media(min-width:680px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.itemGrid{grid-template-columns:repeat(3,minmax(0,1fr))}.formgrid.two{grid-template-columns:1fr 1fr}.heroBox{padding:34px}}
+@media(max-width:350px){.grid,.itemGrid{grid-template-columns:1fr}nav{gap:7px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="#home">🌸 BLOSSOM <span>LIFE</span></a><nav><a href="#features">서버소개</a><a href="#encyclopedia">도감</a><a href="#suggestions">건의</a><a href="#notice">공지</a></nav></div></header>
+<main class="wrap">
+<section class="hero" id="home"><div class="heroBox">
+<span class="tag">✦ COZY SURVIVAL PROJECT ✦</span>
+<h1>Grow your<br><em>own little world.</em></h1>
+<p class="lead">농장을 가꾸고, 씨앗과 펫을 모으고, 낚시와 건축을 즐기는 픽셀 감성 힐링 서버 <b>Blossom Life</b>.</p>
+<div class="row"><a class="btn" href="#encyclopedia">도감 둘러보기 ↓</a><a class="btn gold" href="#suggestions">아이디어 제안하기</a><a class="btn ghost" id="discordBtn" href="https://discord.com/" target="_blank" rel="noopener">Discord ↗</a></div>
+<p class="small">서버 오픈 전 준비 중 · 접속 주소와 오픈 날짜는 확정 후 공개됩니다.</p>
+<div class="grid"><div class="card"><div class="emoji">🌱</div><h3>농장 & 씨앗</h3><p>작물을 키우고 희귀 씨앗을 모아요.</p></div><div class="card"><div class="emoji">🐾</div><h3>펫 수집</h3><p>펫 도감을 채우고 특별한 친구를 모아요.</p></div><div class="card"><div class="emoji">🎣</div><h3>낚시 & 건축</h3><p>물고기를 낚고 나만의 공간을 꾸며요.</p></div></div>
+</div></section>
+<section id="features"><h2 class="title">▣ Blossom Life 소개</h2><p class="sub">우리의 목표는 편안하게 오래 머물 수 있는 생활형 서버예요.</p><div class="grid">
+<div class="card"><div class="emoji">🏡</div><h3>개인 땅</h3><p>자신의 땅을 보호하고 친구와 함께 꾸미기.</p></div>
+<div class="card"><div class="emoji">🎲</div><h3>랜덤 블록</h3><p>블록 보상으로 씨앗과 수집 아이템 얻기.</p></div>
+<div class="card"><div class="emoji">🛍️</div><h3>유저 상점</h3><p>플레이어끼리 작물과 아이템 거래하기.</p></div>
+<div class="card"><div class="emoji">📚</div><h3>수집 도감</h3><p>씨앗·펫·물고기·아이템을 모아 완성하기.</p></div>
+<div class="card"><div class="emoji">🌷</div><h3>힐링 이벤트</h3><p>계절 축제, 건축 자랑, 낚시 대회 아이디어.</p></div>
+<div class="card"><div class="emoji">🤝</div><h3>함께 만드는 서버</h3><p>유저 건의와 투표를 통해 콘텐츠를 개선해요.</p></div>
+</div></section>
+<section id="encyclopedia"><h2 class="title">▣ 수집 도감</h2><p class="sub">분류를 선택하거나 이름으로 검색해 보세요. 초기 항목은 기획 예시이며 실제 게임 데이터가 아닙니다.</p>
+<div class="formgrid two"><input class="input" id="search" placeholder="이름 또는 설명 검색..." aria-label="도감 검색"><select id="category" aria-label="도감 분류"><option value="all">모든 분류</option><option value="씨앗">🌱 씨앗</option><option value="펫">🐾 펫</option><option value="물고기">🎣 물고기</option><option value="아이템">🎁 아이템</option></select></div>
+<div class="itemGrid" id="itemGrid" style="margin-top:10px"></div>
+<p class="status" id="dataStatus">도감 데이터를 불러오는 중...</p>
+</section>
+<section id="suggestions"><h2 class="title">▣ 유저 건의 게시판</h2><p class="sub">원하는 기능이나 개선 아이디어를 남겨 주세요. 공개 게시판에는 개인정보를 적지 마세요.</p>
+<div class="panel"><form id="suggestForm" class="formgrid">
+<input class="input" id="suggestName" maxlength="24" placeholder="닉네임 (선택, 24자 이내)">
+<select class="input" id="suggestType"><option>기능 건의</option><option>씨앗·농장 아이디어</option><option>펫 아이디어</option><option>낚시 아이디어</option><option>건축·마을 아이디어</option><option>버그 제보</option></select>
+<input class="input" id="suggestTitle" maxlength="70" required placeholder="건의 제목 (최대 70자)">
+<textarea class="input" id="suggestBody" maxlength="800" required rows="4" placeholder="내용을 적어 주세요 (최대 800자)"></textarea>
+<button class="btn" type="submit">건의 등록하기</button><p class="small" id="suggestStatus">온라인 게시판을 사용하려면 Firebase 설정이 필요합니다. 설정 전에는 이 기기에만 임시 저장됩니다.</p>
+</form></div><div class="panel" style="margin-top:12px"><h3 style="margin-top:0">📮 최근 건의</h3><div id="suggestList"></div></div>
+</section>
+<section id="notice"><h2 class="title">▣ 공지사항</h2><div class="notice"><b style="color:var(--gold)">🌸 Blossom Life 오픈 준비 중!</b><br>홈페이지와 콘텐츠를 준비하고 있어요. 정식 오픈 날짜와 서버 주소는 확정되면 공개할 예정입니다.<p class="small">오픈 전에는 게임 서버가 아직 운영되지 않을 수 있어요.</p></div></section>
+<section id="admin"><h2 class="title">▣ 관리자 편집</h2><p class="sub">관리자 로그인은 Firebase를 연결한 뒤 사용할 수 있습니다.</p><div class="adminBox">
+<div class="row"><button class="btn ghost" id="loginBtn" type="button">관리자 Google 로그인</button><button class="btn ghost" id="logoutBtn" type="button">로그아웃</button></div><p class="status" id="authStatus">Firebase 설정 전: 관리자 기능 비활성화</p>
+<div id="adminEditor" class="hide">
+<h3>도감 항목 추가/수정</h3><form id="itemForm" class="formgrid">
+<input class="input" id="editId" placeholder="문서 ID (새 항목은 비워 두기)">
+<input class="input" id="editName" required maxlength="60" placeholder="이름">
+<select class="input" id="editCategory"><option>씨앗</option><option>펫</option><option>물고기</option><option>아이템</option></select>
+<select class="input" id="editRarity"><option>일반</option><option>고급</option><option>희귀</option><option>에픽</option><option>전설</option><option>기획</option></select>
+<input class="input" id="editEmoji" maxlength="8" placeholder="아이콘 이모지 (예: 🌱)">
+<textarea class="input" id="editDesc" rows="3" maxlength="500" placeholder="설명"></textarea>
+<button class="btn" type="submit">도감 저장</button><button class="btn ghost" type="button" id="clearItem">입력 비우기</button>
+</form>
+<h3>건의 상태 변경</h3><p class="small">건의 목록의 상태 선택 메뉴를 관리자에게만 표시합니다.</p>
+</div></div></section>
+</main>
+<footer><div class="wrap">🌱 Blossom Life · Cozy Minecraft community project<br>팬 제작 프로젝트이며 Mojang/Microsoft와 공식 제휴하지 않습니다. Minecraft는 Mojang Studios의 상표입니다.<br>홈페이지 데모 · 개인정보, 비밀번호, 실명 등 민감한 정보는 올리지 마세요.</div></footer>
+<script type="module">
+/*
+  1) Firebase 프로젝트를 만든 뒤 아래 firebaseConfig 값을 입력하세요.
+  2) Firebase Authentication에서 Google 로그인을 켜고 Firestore Database를 만드세요.
+  3) Firestore Rules는 함께 제공된 README의 예시를 검토한 후 적용하세요.
+  4) 관리자 이메일은 ADMIN_EMAIL에 입력하세요. 클라이언트의 이메일 검사만으로 보안이 보장되지 않으며,
+     반드시 Firestore 보안 규칙으로 관리자 쓰기 권한을 제한해야 합니다.
+*/
+const firebaseConfig = {
+  apiKey: "PASTE_YOUR_FIREBASE_API_KEY",
+  authDomain: "PASTE_YOUR_PROJECT.firebaseapp.com",
+  projectId: "PASTE_YOUR_PROJECT_ID",
+  storageBucket: "PASTE_YOUR_PROJECT.appspot.com",
+  messagingSenderId: "PASTE_YOUR_MESSAGING_SENDER_ID",
+  appId: "PASTE_YOUR_APP_ID"
+};
+const ADMIN_EMAIL = "YOUR_ADMIN_EMAIL@example.com";
+const discordInvite = "https://discord.com/"; // 여기에 본인 서버 초대 링크를 붙여 넣으세요.
+document.getElementById("discordBtn").href = discordInvite;
+let db=null, auth=null, firebaseReady=false, currentUser=null, items=[], suggestions=[];
+const seedItems=[
+{id:"seed_sun",name:"햇살 씨앗",category:"씨앗",rarity:"기획",emoji:"🌻",description:"밝은 노란 꽃을 피우는 기본 씨앗. (기획 예시)"},
+{id:"pet_moss",name:"이끼 친구",category:"펫",rarity:"희귀",emoji:"🐸",description:"정원 주변을 따라오는 펫 콘셉트. (기획 예시)"},
+{id:"fish_silver",name:"은빛 잉어",category:"물고기",rarity:"전설",emoji:"🐟",description:"달빛 연못에서 만나는 물고기 콘셉트. (기획 예시)"},
+{id:"item_mystery",name:"미스터리 블록",category:"아이템",rarity:"기획",emoji:"🎁",description:"무작위 보상을 주는 블록 콘셉트. (기획 예시)"}
+];
+const $=id=>document.getElementById(id);
+function safeText(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function renderItems(){
+ const q=$("search").value.trim().toLowerCase(), cat=$("category").value;
+ const filtered=items.filter(x=>(cat==="all"||x.category===cat)&&(`${x.name} ${x.description} ${x.category} ${x.rarity}`.toLowerCase().includes(q)));
+ $("itemGrid").innerHTML=filtered.length?filtered.map(x=>`<article class="item"><span class="rarity">${safeText(x.category)} · ${safeText(x.rarity||"일반")}</span><h3>${safeText(x.emoji||"🌿")} ${safeText(x.name)}</h3><p>${safeText(x.description||"설명 준비 중")}</p>${isAdmin()?`<button class="btn ghost" data-edit="${safeText(x.id)}">수정</button> <button class="btn ghost" data-delete="${safeText(x.id)}">삭제</button>`:""}</article>`).join(""):`<p class="status">검색 결과가 없어요.</p>`;
+ $("dataStatus").textContent=firebaseReady?"온라인 도감 · "+items.length+"개 항목":"데모 도감 · "+items.length+"개 항목 (Firebase 연결 전)";
+ document.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>editItem(b.dataset.edit));
+ document.querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>deleteItem(b.dataset.delete));
+}
+function renderSuggestions(){
+ $("suggestList").innerHTML=suggestions.length?suggestions.slice(0,50).map(s=>`<div class="suggestion"><span class="pill">${safeText(s.type||"건의")}</span> <b>${safeText(s.title)}</b><div class="small">${safeText(s.name||"익명")} · ${safeText(s.createdLabel||"최근")}</div><p>${safeText(s.body)}</p>${isAdmin()?`<div class="row"><select data-state="${safeText(s.id)}" class="input" style="max-width:170px"><option ${s.status==="접수"?"selected":""}>접수</option><option ${s.status==="검토 중"?"selected":""}>검토 중</option><option ${s.status==="반영 예정"?"selected":""}>반영 예정</option><option ${s.status==="완료"?"selected":""}>완료</option><option ${s.status==="보류"?"selected":""}>보류</option></select><button class="btn ghost" data-save-state="${safeText(s.id)}">상태 저장</button></div>`:`<span class="small">상태: ${safeText(s.status||"접수")}</span>`}</div>`).join(""):`<p class="status">아직 등록된 건의가 없어요. 첫 아이디어를 남겨 주세요!</p>`;
+ document.querySelectorAll("[data-save-state]").forEach(b=>b.onclick=()=>saveSuggestionState(b.dataset.saveState));
+}
+function isAdmin(){return !!currentUser&&currentUser.email===ADMIN_EMAIL&&ADMIN_EMAIL!=="YOUR_ADMIN_EMAIL@example.com";}
+function showAuth(){ $("authStatus").textContent=firebaseReady?(currentUser?`로그인: ${currentUser.email}${isAdmin()?" · 관리자 권한":" · 관리자 계정이 아님"}`:"로그아웃 상태"):"Firebase 설정 전: 관리자 기능 비활성화"; $("adminEditor").classList.toggle("hide",!isAdmin()); renderItems();renderSuggestions(); }
+function loadLocalSuggestions(){try{suggestions=JSON.parse(localStorage.getItem("blossomSuggestions")||"[]")}catch{suggestions=[]}}
+function saveLocalSuggestions(){localStorage.setItem("blossomSuggestions",JSON.stringify(suggestions))}
+async function initFirebase(){
+ if(firebaseConfig.apiKey.startsWith("PASTE_")){items=seedItems;loadLocalSuggestions();renderItems();renderSuggestions();showAuth();return}
+ try{
+  const {initializeApp}=await import("https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js");
+  const {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged}=await import("https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js");
+  const {getFirestore,collection,getDocs,addDoc,doc,setDoc,deleteDoc,query,orderBy,serverTimestamp}=await import("https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js");
+  const app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);firebaseReady=true;
+  window.BL={collection,getDocs,addDoc,doc,setDoc,deleteDoc,query,orderBy,serverTimestamp,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged};
+  onAuthStateChanged(auth,async user=>{currentUser=user;showAuth();await loadOnline();});
+  $("loginBtn").onclick=async()=>{try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){alert("로그인 실패: "+e.message)}};
+  $("logoutBtn").onclick=()=>signOut(auth);
+  await loadOnline();
+ }catch(e){console.error(e);$("authStatus").textContent="Firebase 연결 실패. 설정과 도메인 허용 목록을 확인하세요.";items=seedItems;loadLocalSuggestions();renderItems();renderSuggestions();}
+}
+async function loadOnline(){
+ if(!db)return;
+ try{const [iSnap,sSnap]=await Promise.all([BL.getDocs(BL.collection(db,"encyclopedia")),BL.getDocs(BL.query(BL.collection(db,"suggestions"),BL.orderBy("createdAt","desc")))]);
+  items=iSnap.docs.map(d=>({id:d.id,...d.data()}));if(!items.length)items=seedItems;
+  suggestions=sSnap.docs.map(d=>({id:d.id,...d.data(),createdLabel:d.data().createdAt?.toDate?.().toLocaleDateString("ko-KR")||"최근"}));
+  renderItems();renderSuggestions();showAuth();
+ }catch(e){console.error(e);$("dataStatus").textContent="온라인 데이터를 불러오지 못했어요. Firestore 규칙을 확인하세요."}
+}
+$("search").addEventListener("input",renderItems);$("category").addEventListener("change",renderItems);
+$("suggestForm").addEventListener("submit",async e=>{
+ e.preventDefault();const obj={name:$("suggestName").value.trim()||"익명",type:$("suggestType").value,title:$("suggestTitle").value.trim(),body:$("suggestBody").value.trim(),status:"접수",createdLabel:new Date().toLocaleDateString("ko-KR")};
+ if(!obj.title||!obj.body)return;
+ try{
+  if(firebaseReady&&db){await BL.addDoc(BL.collection(db,"suggestions"),{...obj,createdAt:BL.serverTimestamp()});await loadOnline();$("suggestStatus").textContent="건의가 온라인 게시판에 등록됐어요."}
+  else{obj.id="local_"+Date.now();suggestions.unshift(obj);saveLocalSuggestions();renderSuggestions();$("suggestStatus").textContent="이 기기에 임시 저장했어요. 온라인 등록은 Firebase 설정 후 가능해요."}
+  $("suggestTitle").value="";$("suggestBody").value="";
+ }catch(err){$("suggestStatus").textContent="등록 실패: Firebase 설정 또는 보안 규칙을 확인하세요."}
+});
+$("itemForm").addEventListener("submit",async e=>{
+ e.preventDefault();if(!isAdmin()||!db)return alert("관리자 로그인 및 Firebase 설정이 필요합니다.");
+ const id=$("editId").value.trim()||("item_"+Date.now());const obj={name:$("editName").value.trim(),category:$("editCategory").value,rarity:$("editRarity").value,emoji:$("editEmoji").value.trim()||"🌿",description:$("editDesc").value.trim(),updatedAt:BL.serverTimestamp()};
+ try{await BL.setDoc(BL.doc(db,"encyclopedia",id),obj);await loadOnline();$("itemForm").reset();$("editId").value=id;alert("도감을 저장했어요.")}catch(err){alert("저장 실패: 보안 규칙과 관리자 이메일을 확인하세요.")}
+});
+function editItem(id){const x=items.find(v=>v.id===id);if(!x||!isAdmin())return;$("editId").value=x.id;$("editName").value=x.name||"";$("editCategory").value=x.category||"씨앗";$("editRarity").value=x.rarity||"일반";$("editEmoji").value=x.emoji||"";$("editDesc").value=x.description||"";$("admin").scrollIntoView({behavior:"smooth"});}
+async function deleteItem(id){if(!isAdmin()||!confirm("이 도감 항목을 삭제할까요?"))return;try{await BL.deleteDoc(BL.doc(db,"encyclopedia",id));await loadOnline()}catch(e){alert("삭제 실패: 보안 규칙을 확인하세요.")}}
+async function saveSuggestionState(id){if(!isAdmin())return;const select=document.querySelector(`[data-state="${CSS.escape(id)}"]`);if(!select)return;try{await BL.setDoc(BL.doc(db,"suggestions",id),{status:select.value},{merge:true});await loadOnline()}catch(e){alert("상태 저장 실패: 보안 규칙을 확인하세요.")}}
+initFirebase();
+</script>
+</body></html>
